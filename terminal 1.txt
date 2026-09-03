@@ -1,0 +1,13 @@
+terminal 1 :
+cd "C:\Users\pc\Documents\Codex\2026-06-10\files-mentioned-by-the-user-interiorerp1\InteriorERP"
+
+npm install
+npm run prisma:generate
+docker compose up -d postgres
+npm run dev:backend
+
+
+terminal 2 :
+cd "C:\Users\pc\Documents\Codex\2026-06-10\files-mentioned-by-the-user-interiorerp1\InteriorERP"
+
+npm run dev:frontend

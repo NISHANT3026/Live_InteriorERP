@@ -1,0 +1,51 @@
+{
+  "name": "interiorerp",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "overrides": {
+    "ajv": "8.20.0",
+    "caniuse-lite": "1.0.30001756",
+    "esbuild": "0.28.1",
+    "glob": "10.5.0",
+    "multer": "2.1.1",
+    "picomatch": "4.0.4",
+    "postcss": "8.5.15",
+    "qs": "6.15.2",
+    "tmp": "0.2.7",
+    "webpack": "5.107.2"
+  },
+  "scripts": {
+    "dev:frontend": "npm --workspace frontend run dev:open",
+    "dev:frontend:no-open": "npm --workspace frontend run dev:no-open",
+    "dev:backend": "npm --workspace backend run start:dev",
+    "build:frontend": "npm --workspace frontend run build",
+    "build:backend": "npm --workspace backend run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "install:all": "npm install",
+    "prisma:generate": "npm --workspace backend run prisma:generate",
+    "prisma:migrate": "npm --workspace backend run prisma:migrate",
+    "prisma:seed": "npm --workspace backend run seed",
+    "test:backend": "npm --workspace backend run test",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:ui": "playwright test --ui",
+    "verify:s3": "node scripts/verify-s3.js",
+    "verify:razorpay": "node scripts/verify-razorpay.js",
+    "verify:google-oauth": "node scripts/verify-google-oauth-config.js",
+    "verify:sentry": "node scripts/verify-sentry-config.js",
+    "verify:deployment": "node scripts/verify-deployment-readiness.js",
+    "verify:live-readiness": "node scripts/verify-live-readiness.js"
+  },
+  "dependencies": {
+    "@nestjs/platform-express": "^11.1.26",
+    "caniuse-lite": "1.0.30001756"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1068.0",
+    "@playwright/test": "^1.60.0"
+  }
+}

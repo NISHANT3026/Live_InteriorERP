@@ -1,0 +1,51 @@
+{
+  "name": "@interiorerp/backend",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "prebuild": "prisma generate",
+    "build": "nest build",
+    "start": "node dist/main.js",
+    "start:dev": "nest start --watch",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "seed": "tsx prisma/seed.ts",
+    "test": "tsx test/auth.spec.ts && tsx test/password-reset.spec.ts && tsx test/roles.spec.ts && tsx test/validation.spec.ts && tsx test/quotation.spec.ts && tsx test/payment.spec.ts && tsx test/file-validation.spec.ts && tsx test/labour-attendance.spec.ts && tsx test/workflow-coverage.spec.ts && tsx test/seed.spec.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.26",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/core": "^11.1.26",
+    "@nestjs/jwt": "^10.2.0",
+    "@nestjs/mapped-types": "^2.0.6",
+    "@nestjs/passport": "^10.0.3",
+    "@nestjs/platform-express": "^11.1.26",
+    "@nestjs/platform-socket.io": "^11.1.26",
+    "@nestjs/swagger": "^11.4.4",
+    "@nestjs/throttler": "^6.4.0",
+    "@nestjs/websockets": "^11.1.26",
+    "@prisma/client": "^6.1.0",
+    "bcrypt": "^6.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "helmet": "^8.0.0",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "pdfkit": "^0.15.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.23",
+    "@nestjs/schematics": "^11.1.0",
+    "@nestjs/testing": "^11.1.26",
+    "@types/bcrypt": "^5.0.2",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.14.0",
+    "@types/passport-jwt": "^4.0.1",
+    "@types/pdfkit": "^0.13.8",
+    "prisma": "^6.1.0",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2"
+  }
+}
