@@ -32,7 +32,10 @@ async function bootstrap() {
     .filter(Boolean);
 
   app.enableCors({
-    origin: (origin, callback) => {
+    origin: (
+      origin: string | undefined,
+      callback: (error: Error | null, allow?: boolean) => void
+    ) => {
       // Requests without an Origin header (health checks, server-to-server calls)
       // are allowed. Browser requests must be from an allowed frontend origin.
       if (!origin || configuredOrigins.includes(origin)) {
