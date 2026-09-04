@@ -12,21 +12,39 @@ async function bootstrap() {
   const config = app.get(ConfigService);
 
   app.use(helmet());
-  app.use(json({ limit: "1mb", verify: (req: any, _res, buf) => { req.rawBody = Buffer.from(buf); } }));
+  app.use(
+    json({
+      limit: "1mb",
+      verify: (req: any, _res, buf) => {
+        req.rawBody = Buffer.from(buf);
+      }
+    })
+  );
   app.use(urlencoded({ extended: true, limit: "1mb" }));
   app.useGlobalFilters(new ApiExceptionFilter());
 
-  const configuredOrigins = (config.get<string>("FRONTEND_URL") || "http://localhost:3000")
+  const configuredOrigins = (
+    config.get<string>("CORS_ORIGIN") ||
+    "http://localhost:3000,http://127.0.0.1:3000"
+  )
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean);
-  if (config.get<string>("NODE_ENV") !== "production") {
-    configuredOrigins.push("http://localhost:3000", "http://127.0.0.1:3000");
-  }
 
   app.enableCors({
-    origin: Array.from(new Set(configuredOrigins)),
-    credentials: true
+    origin: (origin, callback) => {
+      // Requests without an Origin header (health checks, server-to-server calls)
+      // are allowed. Browser requests must be from an allowed frontend origin.
+      if (!origin || configuredOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
+    credentials: true,
+    methods: ["GET", "HEAD", "PUT", "PATCH", "POST", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
   });
 
   app.useGlobalPipes(
@@ -43,7 +61,12 @@ async function bootstrap() {
     .setVersion("1.0")
     .addBearerAuth()
     .build();
-  SwaggerModule.setup("api/docs", app, SwaggerModule.createDocument(app, documentConfig));
+
+  SwaggerModule.setup(
+    "api/docs",
+    app,
+    SwaggerModule.createDocument(app, documentConfig)
+  );
 
   await app.listen(config.get<number>("PORT") || 3001);
 }
